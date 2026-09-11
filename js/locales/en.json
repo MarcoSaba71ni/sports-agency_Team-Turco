@@ -33,7 +33,7 @@
   "services.card3.description": "Targeted programs for competition preparation, injury recovery, and training for special groups (such as diabetics and hypertensive individuals).",
 
   "services.card4.title": "In-person & Online Coaching",
-  "services.card4.description": "Continuous support to maintain and improve focus and motivation. Remote coaching includes regular reviews and feedback to manage fatigue, discomfort, and adjust training plans when needed — ideal for those who require flexibility.",
+  "services.card4.description": "Remote coaching includes regular reviews and feedback to manage fatigue, discomfort, and adjust training plans when needed — ideal for those who require flexibility.",
 
     "community.title":"Our Community",
     "community.subtitle":"Connected by purpose, growth, and mutual support",
@@ -126,6 +126,7 @@
     "partners-title": "Our Partners",
     "partner.text_one": "Beyond our core team, we work alongside highly skilled professionals committed to supporting your journey every step of the way.",
 
+    "join-label": "Team Turco",
     "join-cta": "Join Team Turco",
     "join-description":"Start your journey with a team focused on performance, discipline, and long-term growth.",
     "join-contact-btn": "CONTACT US",
