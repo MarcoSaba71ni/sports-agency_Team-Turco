@@ -10,7 +10,7 @@
   "hero.btn": "EXPLORA TEAM TURCO",
 
   "breath-title": "Únete a Team Turco",
-  "breath.text_one": "Ayudamos a las personas a transformar sus vidas a través del movimiento, la disciplina y el deporte.",
+  "breath.text_one": "Creemos en el poder transformador del deporte por medio de la disciplina, compromiso y movimiento.",
   "breath.text_two": "Desde la resiliencia mental hasta el bienestar físico, nuestro equipo acompaña cada etapa de tu desarrollo personal y deportivo.",
   "grid-text-one": "Personas de alto rendimiento",
   "grid-text-two": "Grupos diversos",
@@ -35,8 +35,12 @@
 
   "community.title": "Nuestra comunidad",
   "community.subtitle": "Conectados por propósito, crecimiento y apoyo mutuo",
-  "community.description": "Nuestros atletas forman parte de una comunidad vibrante que se apoya e inspira mutuamente: un entorno donde todos se inspiran, crecen y evolucionan juntos.",
+  "community.description": "Desde jóvenes atletas hasta entusiastas del bienestar de todas las edades — nuestra comunidad es un lugar donde cada persona es vista, apoyada e inspirada a crecer.",
   "community.btn": "CONOCE A NUESTROS ATLETAS",
+  "community.pill-one": "Todas las edades",
+  "community.pill-two": "Todos los niveles",
+  "community.pill-three": "Todos los orígenes",
+  "community.philosophy-link": "Nuestra Filosofía →",
 
   "athlete.name.straub": "Straub Champion",
   "athlete.name.jauma": "Jauma",

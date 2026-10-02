@@ -15,6 +15,15 @@ setInterval(() => {
     currentIndex = (currentIndex + 1) % images.length;
     heroImg.src = images[currentIndex];
 
+    // Apply positioning adjustment for second image on small screens
+    if (currentIndex === 1) {
+      heroImg.classList.remove("object-[center_65%]");
+      heroImg.classList.add("object-left-[40%]", "sm:object-[center_65%]");
+    } else {
+      heroImg.classList.remove("object-left-[40%]", "sm:object-[center_65%]");
+      heroImg.classList.add("object-[center_65%]");
+    }
+
     // fade in
     heroImg.classList.remove("opacity-0");
     heroImg.classList.add("opacity-100");
@@ -43,6 +52,16 @@ if (communityImg && imagesCommunity.length > 0) {
     setTimeout(() => {
       currentCommunityIndex = (currentCommunityIndex + 1) % imagesCommunity.length;
       communityImg.src = imagesCommunity[currentCommunityIndex];
+
+      // Apply positioning adjustment for 5th image on small screens
+      if (currentCommunityIndex === 4) {
+        communityImg.classList.remove("object-[center_40%]");
+        communityImg.classList.add("object-[center_60%]", "sm:object-center");
+      } else {
+        communityImg.classList.remove("object-[center_60%]", "sm:object-center");
+        communityImg.classList.add("object-[center_40%]", "sm:object-center");
+      }
+
       // fade in
       communityImg.classList.remove("opacity-0");
       communityImg.classList.add("opacity-100");

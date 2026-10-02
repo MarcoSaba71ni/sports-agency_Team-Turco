@@ -38,6 +38,19 @@ gsap.from("#community-section h3 + p", {
     delay: 0.4
 });
 
+// Inclusivity pills stagger fade in
+gsap.from("#community-pills > span", {
+    scrollTrigger: {
+        trigger: "#community-pills",
+        start: "top 80%"
+    },
+    opacity: 0,
+    y: 10,
+    duration: 0.5,
+    ease: "power2.out",
+    stagger: 0.12
+});
+
 // Carousel items fade in with stagger
 gsap.from("#athletes-carousel > div", {
     scrollTrigger: {
