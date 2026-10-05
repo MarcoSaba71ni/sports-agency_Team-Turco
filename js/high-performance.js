@@ -6,7 +6,7 @@ highPerformanceAthletes.forEach((athlete) => {
 
   // Wrapper
   const athleteWrapper = document.createElement("article");
-  athleteWrapper.className = "group overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-2xl transition duration-500 hover:-translate-y-2 hover:bg-white/10";
+  athleteWrapper.className = "group overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl transition duration-500 hover:-translate-y-2 hover:bg-white/10";
 
   // Image container
   const imageContainer = document.createElement("div");
@@ -15,7 +15,7 @@ highPerformanceAthletes.forEach((athlete) => {
   const athleteImage = document.createElement("img");
   athleteImage.src = athlete.image.src;
   athleteImage.alt = athlete.image.alt;
-  athleteImage.className = "w-full h-80 object-cover transition duration-500 group-hover:scale-105";
+  athleteImage.className = "w-full h-56 object-cover transition duration-500 group-hover:scale-105";
 
   const overlay = document.createElement("div");
   overlay.className = "absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent";
@@ -25,10 +25,10 @@ highPerformanceAthletes.forEach((athlete) => {
 
   // Content container
   const contentContainer = document.createElement("div");
-  contentContainer.className = "p-6 text-white";
+  contentContainer.className = "p-4 text-white";
 
   const athleteName = document.createElement("p");
-  athleteName.className = "text-xl font-semibold";
+  athleteName.className = "text-base font-semibold";
   athleteName.textContent = athlete.name;
 
   const athleteSport = document.createElement("p");

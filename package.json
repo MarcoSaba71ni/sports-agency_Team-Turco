@@ -1,6 +1,7 @@
 {
   "name": "sports-agency_team-turco",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "dev": "tailwindcss -i ./css/input.css -o ./css/style.css --watch",
