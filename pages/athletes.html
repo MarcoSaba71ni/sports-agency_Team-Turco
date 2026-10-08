@@ -17,7 +17,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
-    <body>
+    <body class="bg-black">
         <header class="site-header bg-zinc-950 text-white px-6 py-3 relative sticky top-0 z-50">
             <!-- MOBILE HEADER DIV-->
             <div class="flex items-center justify-between md:hidden">
@@ -181,71 +181,74 @@
             </div>
         </section>
         <!-- Process Flow Diagram -->
-        <section class="bg-zinc-900 border border-zinc-800 mt-16 rounded-xl px-6 py-8 mx-6 md:mx-10 lg:mx-24 flex flex-col items-center gap-8">
+        <section class=" bg-blue-800 border border-zinc-800 mt-16 rounded-xl px-6 py-8 mx-6 md:mx-10 lg:mx-24 flex flex-col items-center gap-8">
             <p class="font-[Orbitron] text-lg text-white text-center uppercase tracking-widest mb-8" data-i18n="services.flow.label">PROCESS FLOW</p>
             <div id="process-flow" class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
 
                 <!-- Step 1 -->
                 <div class="flex flex-col items-center gap-2 text-center px-4">
-                    <div class="w-11 h-11 rounded-full border border-zinc-600 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full border border-white flex items-center justify-center">
                         <i class="fa-solid fa-magnifying-glass text-white text-base"></i>
                     </div>
-                    <span class="font-redwing text-zinc-400 text-lg" data-i18n="services.flow.step1">Evaluation</span>
+                    <span class="font-redwing text-white text-lg" data-i18n="services.flow.step1">Evaluation</span>
                 </div>
                 <div class="hidden md:block">
-                    <i class="fa-solid fa-chevron-right text-zinc-600 text-xs "></i>
+                    <i class="fa-solid fa-chevron-right text-white text-xs "></i>
                 </div>
                 <div class="block md:hidden">
-                    <i class="fa-solid fa-chevron-down text-zinc-600 text-xs "></i>
+                    <i class="fa-solid fa-chevron-down text-white text-xs "></i>
                 </div>
                 <!-- Step 2 -->
                 <div class="flex flex-col items-center gap-2 text-center px-4">
-                    <div class="w-11 h-11 rounded-full border border-zinc-600 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full border border-white flex items-center justify-center">
                         <i class="fa-solid fa-gears text-white text-base"></i>
                     </div>
-                    <span class="font-redwing text-zinc-400 text-lg" data-i18n="services.flow.step2">Specialized Service</span>
+                    <span class="font-redwing text-white text-lg" data-i18n="services.flow.step2">Specialized Service</span>
                 </div>
                 <div class="hidden md:block">
-                    <i class="fa-solid fa-chevron-right text-zinc-600 text-xs "></i>
+                    <i class="fa-solid fa-chevron-right text-white text-xs "></i>
                 </div>
                 <div class="block md:hidden">
                     <i class="fa-solid fa-chevron-down text-zinc-600 text-xs "></i>
                 </div>
                 <!-- Step 3 -->
                 <div class="flex flex-col items-center gap-2 text-center px-4">
-                    <div class="w-11 h-11 rounded-full border border-zinc-600 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full border border-white flex items-center justify-center">
                         <i class="fa-solid fa-person-running text-white text-base"></i>
                     </div>
-                    <span class="font-redwing text-zinc-400 text-lg" data-i18n="services.flow.step3">Physical Condition</span>
+                    <span class="font-redwing text-white text-lg" data-i18n="services.flow.step3">Physical Condition</span>
                 </div>
                 <div class="hidden md:block">
-                    <i class="fa-solid fa-chevron-right text-zinc-600 text-xs "></i>
+                    <i class="fa-solid fa-chevron-right text-white text-xs "></i>
                 </div>
                 <div class="block md:hidden">
-                    <i class="fa-solid fa-chevron-down text-zinc-600 text-xs "></i>
+                    <i class="fa-solid fa-chevron-down text-white text-xs "></i>
                 </div>
                 <!-- Step 4 -->
                 <div class="flex flex-col items-center gap-2 text-center px-4">
-                    <div class="w-11 h-11 rounded-full border border-zinc-600 flex items-center justify-center gap-1">
+                    <div class="w-11 h-11 rounded-full border border-white flex items-center justify-center gap-1">
                         <i class="fa-solid fa-user text-white text-xs"></i>
                         <i class="fa-solid fa-laptop text-white text-xs"></i>
                     </div>
-                    <span class="font-redwing text-zinc-400 text-lg" data-i18n="services.flow.step4">In Person or Online</span>
+                    <span class="font-redwing text-white text-lg" data-i18n="services.flow.step4">In Person or Online</span>
                 </div>
 
             </div>
         </section>
         <!-- Athletes Section -->
-        <main 
-        class="flex flex-col justify-center py-10 gap-10">
+        <main class=" relative mt-20 flex flex-col justify-center py-10 gap-10">
+                <div class="absolute inset-0
+                bg-gradient-to-tr from-black via-black/90 to-blue-600/60">
+            </div>
             <section id="approach-section" class="flex flex-col gap-12 px-10 max-w-6xl mx-auto w-full">
 
-                <h2 class="font-redwing text-4xl mx-auto mt-6" data-i18n="athletes.approachTitle">Our Approach</h2>
+                <h2 class="font-redwing text-white text-4xl mx-auto mt-6 text-white" data-i18n="athletes.approachTitle">Our Approach</h2>
 
                 <!-- Athlete Representation -->
                 <div class="text-center mx-auto max-w-2xl">
                     <p data-i18n="athletes.approachDescription"
-                    id="approach-description"> We believe every individual is unique, which is why we support each athlete through a holistic and personalized approach. By understanding their specific needs, goals, and lifestyle, we focus on building lasting habits that promote wellness, long-term performance, and sustainable career development.
+                    id="approach-description"
+                    class="text-white text-sm"> We believe every individual is unique, which is why we support each athlete through a holistic and personalized approach. By understanding their specific needs, goals, and lifestyle, we focus on building lasting habits that promote wellness, long-term performance, and sustainable career development.
                     </p>
                 </div>
                 <div id="approach-row-img" class="flex flex-col gap-10 w-full">
@@ -256,9 +259,12 @@
 
                             <div class="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition"></div>
 
-                            <div class="relative text-white py-20 px-6">
+                            <div class="relative text-white py-16 px-6">
                                 <h3 class="font-redwing text-3xl mb-4" data-i18n="athletes.performance.title">Performance Training</h3>
-                                <p class="max-w-lg" data-i18n="athletes.performance.description">
+                                <button class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 border border-white/60 text-white font-semibold font-redwing text-xs rounded hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180')">
+                                    Read More <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                                </button>
+                                <p class="max-w-lg hidden text-xs mt-2" data-i18n="athletes.performance.description">
                                     Our performance training programs are designed to enhance athletic abilities, 
                                     focusing on strength, speed, agility, and endurance.
                                 </p>
@@ -271,9 +277,12 @@
 
                             <div class="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition"></div>
 
-                            <div class="relative text-white py-20 px-6">
+                            <div class="relative text-white py-16 px-6">
                                 <h3 class="font-redwing text-3xl mb-4" data-i18n="athletes.injury.title">Injury Prevention</h3>
-                                <p class="max-w-lg" data-i18n="athletes.injury.description">
+                                <button class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 border border-white/60 text-white font-semibold font-redwing text-xs rounded hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180')">
+                                    Read More <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                                </button>
+                                <p class="max-w-lg hidden text-xs mt-2" data-i18n="athletes.injury.description">
                                     We implement strategies and exercises to minimize the risk of injuries, 
                                     ensuring athletes maintain peak performance levels.
                                 </p>
@@ -291,22 +300,28 @@
 
                             <div class="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition"></div>
 
-                            <div class="relative text-white py-20 px-6">
+                            <div class="relative text-white py-16 px-6">
                                 <h3 class="font-redwing text-3xl mb-4" data-i18n="athletes.career.title">Career Development</h3>
-                                <p class="max-w-lg" data-i18n="athletes.career.description">
+                                <button class="inline-flex items-center gap-2 mt-2 px-4 py-2 border border-white/60 text-white font-semibold font-redwing text-xs rounded hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180')">
+                                    Read More <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                                </button>
+                                <p class="max-w-lg hidden text-xs mt-2 " data-i18n="athletes.career.description">
                                     We provide guidance and support for athletes to navigate their careers, 
                                     helping them achieve long-term success both on and off the field.
                                 </p>
                             </div>
                         </div>
                         <!-- Mental Performance -->
-                        <div class="flex-1 min-w-[280px] relative bg-[url('../images/Athletes-TeamTurco/victor-medal.jpeg')] bg-cover bg-center rounded-lg overflow-hidden group">
+                        <div class="flex-1 min-w-[280px] relative bg-[url('../images/Athletes-TeamTurco/victor-medal.jpeg')] bg-cover bg-center_25% rounded-lg overflow-hidden group">
 
                             <div class="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition"></div>
 
-                            <div class="relative text-white py-20 px-6">
+                            <div class="relative text-white py-16 px-6">
                                 <h3 class="font-redwing text-3xl mb-4" data-i18n="athletes.mental.title">Mental Performance</h3>
-                                <p class="max-w-lg" data-i18n="athletes.mental.description">
+                                <button class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 border border-white/60 text-white font-semibold font-redwing text-xs rounded hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180')">
+                                    Read More <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                                </button>
+                                <p class="max-w-lg hidden text-xs mt-2" data-i18n="athletes.mental.description">
                                     We offer mental performance coaching to help athletes develop focus, 
                                     resilience, and a winning mindset.
                                 </p>
