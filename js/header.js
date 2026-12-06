@@ -169,6 +169,15 @@ if (panelLangBtn && mobileLangNav) {
   });
 }
 
+// ===== Contact page: change header text to dark so it reads against white background =====
+if (window.location.pathname.includes('contact')) {
+    if (mobileTopBar) mobileTopBar.classList.add('text-zinc-900');
+    const leftSidebar = document.getElementById('left-sidebar');
+    const rightSidebar = document.getElementById('right-sidebar');
+    if (leftSidebar) leftSidebar.classList.add('text-zinc-900');
+    if (rightSidebar) rightSidebar.classList.add('text-zinc-900');
+}
+
 // ===== NEW: Transparent → solid mobile top bar on scroll =====
 if (mobileTopBar) {
   const updateTopBarBg = () => {
