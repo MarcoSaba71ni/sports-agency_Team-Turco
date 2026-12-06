@@ -18,91 +18,137 @@
         <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
     <body class="bg-black">
-        <header class="site-header bg-zinc-950 text-white px-6 py-3 relative sticky top-0 z-50">
-            <!-- MOBILE HEADER DIV-->
-            <div class="flex items-center justify-between md:hidden">
-                <button id="lang-btn" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-                transform hover:scale-110 ">
-                    <i class="fa-solid fa-language"></i>
+    <!-- MOBILE TOP BAR (visible only on mobile) -->
+    <div id="mobile-top-bar" class="md:hidden fixed top-0 left-0 right-0 h-14 text-white flex items-center justify-between px-4 z-50 transition-colors duration-300">
+        <button id="mobile-hamburger" class="text-2xl cursor-pointer p-1" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="../index.html" class="flex items-center gap-2">
+            <img src="../images/Team-Turco-Logo-Header.jpg" class="w-9 h-9 object-cover" />
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+        </a>
+        <div class="flex items-center gap-3">
+            <button id="mobile-lang-btn" class="text-xl cursor-pointer" aria-label="Language">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- MOBILE LANG DROPDOWN -->
+    <nav id="mobile-lang-nav" class="md:hidden fixed top-14 right-4 w-14 bg-black text-white border border-gray-700 rounded flex-col z-[80] hidden">
+        <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+    </nav>
+
+    <!-- MOBILE PANEL BACKDROP -->
+    <div id="mobile-panel-backdrop" class="md:hidden fixed inset-0 bg-black/60 z-[60] invisible opacity-0 transition-opacity duration-300"></div>
+
+    <!-- SLIDE-IN MOBILE NAV PANEL -->
+    <div id="mobile-panel" class="md:hidden fixed top-0 left-0 h-full w-4/5 bg-zinc-950 text-white flex flex-col z-[70] -translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between px-4 h-14 border-b border-zinc-800 flex-shrink-0">
+            <button id="mobile-panel-close" class="text-lg cursor-pointer p-1" aria-label="Close menu">✕</button>
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+            <div class="w-8"></div>
+        </div>
+        <!-- Nav Links -->
+        <nav class="flex flex-col flex-1 overflow-y-auto">
+            <a href="../index.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.home">HOME</a>
+            <a href="about.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.about">ABOUT</a>
+            <!-- Athletes with inline expand -->
+            <div class="border-b border-zinc-800">
+                <button id="mobile-athletes-toggle" class="font-redwing text-sm px-4 py-4 w-full flex justify-between items-center hover:text-blue-400 transition-colors cursor-pointer">
+                    <span data-i18n="nav.athletes">ATHLETES</span>
+                    <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="mobile-athletes-chevron"></i>
                 </button>
-                <a href="../index.html">
-                    <img src="../images/Team-Turco-Logo-Header.jpg"
-                    class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-                transform hover:scale-110" />
-                </a>
-                <button id="dropdown-btn" class="text-3xl cursor-pointer">☰</button>
-            </div>
-
-            <!-- DESKTOP HEADER DIV-->
-
-            <div class="hidden md:flex mx-4 md:mx-14 items-center justify-between">
-                <a href="../index.html">
-                    <img src="../images/Team-Turco-Logo-Header.jpg"
-                    class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-                transform hover:scale-110" />
-                </a>
-                <nav>
-                    <ul class="font-redwing flex gap-8">
-                        <li><a href="../index.html" class="hover:border-b-2 p-2" data-i18n="nav.home"></a></li>
-                        <li><a href="about.html" class="hover:border-b-2 p-2" data-i18n="nav.about"></a></li>
-                        <li class="border-b-2 border-black hover:border-white relative pb-2" id="athletes-menu">
-                            <button
-                            type="button"
-                            aria-expanded="false"
-                            class="flex gap-2 items-center cursor-pointer"
-                            id="dropdown-athletes-btn">
-                                <p>Athletes</p>
-                                <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" id="athletes-chevron"></i>
-                            </button>
-                            <div class="hidden absolute bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 rounded-md" id="athletes-submenu">
-                                <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>                            
-                                <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
-                            </div>
-                        </li>
-                        <li><a href="coaches.html" class="hover:border-b-2 p-2" data-i18n="nav.coaches"></a></li>
-                        <li><a href="contact.html" class="hover:border-b-2 p-2" data-i18n="nav.contact"></a></li>
-                    </ul>
-                </nav>
-                <div class="flex items-center justify-between hidden md:block">
-                    <button id="lang-btn-desktop" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-                    transform hover:scale-110 ">
-                        <i class="fa-solid fa-language"></i>
-                    </button>
+                <div id="mobile-athletes-submenu" class="hidden bg-zinc-900">
+                    <a href="athletes.html" class="font-redwing text-xs px-8 py-3 flex border-b border-zinc-800/60 text-zinc-400 hover:text-white transition-colors" data-i18n="nav.athletes">Athletes</a>
+                    <a href="high-performance.html" class="font-redwing text-xs px-8 py-3 flex text-zinc-400 hover:text-white transition-colors" data-i18n="nav.high-performance">High Performance</a>
                 </div>
             </div>
+            <a href="coaches.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.coaches">COACHES</a>
+            <a href="contact.html" class="font-redwing text-sm px-4 py-4 hover:text-blue-400 transition-colors" data-i18n="nav.contact">CONTACT</a>
+        </nav>
+        <!-- Bottom Utility Icons -->
+        <div class="px-4 py-5 border-t border-zinc-800 flex-shrink-0 flex items-center gap-6">
+            <button id="panel-lang-btn" class="text-xl cursor-pointer hover:text-blue-400 transition-colors" aria-label="Language">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl hover:text-pink-400 transition-colors" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="contact.html" class="text-xl hover:text-blue-400 transition-colors" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+        </div>
+    </div>
 
-            <!-- LANGUAGE NAV -->
-            <nav class="hidden md:hidden absolute top-full left-4 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-            id="lang-nav">
-                <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-                <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-                <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
-            </nav>
+    <!-- DESKTOP HEADER -->
+    <header class="site-header hidden md:block bg-zinc-950 text-white px-6 py-3 fixed top-0 left-0 w-full z-50">
+        <div class="md:flex mx-4 md:mx-14 items-center justify-between pinned">
+            <a href="../index.html">
+                <div class="flex items-center">
+                    <img src="../images/Team-Turco-Logo-Header.jpg"
+                    class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out
+                    transform hover:scale-110" />
+                    <h1 class="text-xl font-redwing font-bold ml-2 text-center">TEAM TURCO</h1>
+                </div>
+            </a>
+        </div>
+    </header>
 
-            <!-- LANGUAGE NAV DESKTOP -->
-            <nav class="hidden absolute top-full right-18 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-            id="lang-nav-desktop">
-                <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-                <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-                <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+    <!-- RIGHT SIDEBAR (DESKTOP) -->
+    <aside id="right-sidebar" class="hidden md:flex fixed right-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40 gap-8">
+        <!-- Language -->
+        <div class="relative">
+            <button id="lang-btn-desktop" class="text-xl cursor-pointer transition-transform duration-300 ease-in-out transform hover:scale-110">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <nav class="hidden absolute right-full top-0 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col" id="lang-nav-desktop">
+                <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
             </nav>
+        </div>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <!-- Email -->
+        <a href="contact.html"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+    </aside>
 
-            <nav
-            id="mobile-nav"
-            class="hidden md:hidden absolute top-full right-1 w-30 bg-black text-white z-50 border border-gray-700 rounded flex flex-col">
-                <a href="../index.html"
-                class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.home"></a>
-                <a href="about.html"
-                class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.about"></a>
-                <a href="athletes.html"
-                class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.athletes"></a>
-                <a class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.high-performance"
-                href="high-performance.html"></a>
-                <a href="coaches.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.coaches"></a>
-                <a href="contact.html" 
-                class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.contact"></a>
-            </nav>
-        </header>
+    <!-- LEFT SIDEBAR NAV (DESKTOP) -->
+    <aside id="left-sidebar" class="hidden md:flex fixed left-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40">
+        <nav>
+            <ul class="font-redwing flex flex-col gap-8 text-sm text-center">
+                <li><a href="../index.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.home"></a></li>
+                <li><a href="about.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.about"></a></li>
+                <li class="relative" id="athletes-menu">
+                    <button type="button" aria-expanded="false" class="flex gap-2 items-center justify-center cursor-pointer p-2 w-full hover:text-blue-400 transition-colors duration-300" id="dropdown-athletes-btn">
+                        <p data-i18n="nav.athletes"></p>
+                        <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="athletes-chevron"></i>
+                    </button>
+                    <div class="hidden absolute left-full top-0 bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 whitespace-nowrap" id="athletes-submenu">
+                        <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>
+                        <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
+                    </div>
+                </li>
+                <li><a href="coaches.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.coaches"></a></li>
+                <li><a href="contact.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.contact"></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="pt-14 md:pt-[72px] md:ml-[115px] md:mr-[115px]">
         <!-- Hero Section -->
         <section id="hero-section" class="bg-black w-full h-[60vh] md:h-[90vh] pb-20 pt-26 md:pt-16 flex flex-col gap-6 justify-center gap-2 border-t-1 border-white">
             <div>
@@ -442,6 +488,7 @@
             </div>
         </div>
     </footer>
+    </div><!-- end content wrapper -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script type="module" src="../js/i18n.js"></script>

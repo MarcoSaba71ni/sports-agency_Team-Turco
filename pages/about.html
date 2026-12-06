@@ -25,92 +25,137 @@
         </style>
     </head>
     <body class="bg-black">
-    <header class="site-header bg-zinc-950 text-white px-6 py-3 relative sticky top-0 z-50">
-        <!-- MOBILE HEADER DIV-->
-        <div class="flex items-center justify-between md:hidden">
-            <button id="lang-btn" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-               transform hover:scale-110 ">
+    <!-- MOBILE TOP BAR (visible only on mobile) -->
+    <div id="mobile-top-bar" class="md:hidden fixed top-0 left-0 right-0 h-14 text-white flex items-center justify-between px-4 z-50 transition-colors duration-300">
+        <button id="mobile-hamburger" class="text-2xl cursor-pointer p-1" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="../index.html" class="flex items-center gap-2">
+            <img src="../images/Team-Turco-Logo-Header.jpg" class="w-9 h-9 object-cover" />
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+        </a>
+        <div class="flex items-center gap-3">
+            <button id="mobile-lang-btn" class="text-xl cursor-pointer" aria-label="Language">
                 <i class="fa-solid fa-language"></i>
             </button>
-            <a href="../index.html">
-                <img src="../images/Team-Turco-Logo-Header.jpg"
-                class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-               transform hover:scale-110" />
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
             </a>
-            <button id="dropdown-btn" class="text-3xl cursor-pointer">☰</button>
         </div>
+    </div>
 
-        <!-- DESKTOP HEADER DIV-->
+    <!-- MOBILE LANG DROPDOWN -->
+    <nav id="mobile-lang-nav" class="md:hidden fixed top-14 right-4 w-14 bg-black text-white border border-gray-700 rounded flex-col z-[80] hidden">
+        <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+    </nav>
 
-        <div class="hidden md:flex mx-4 md:mx-14 items-center justify-between">
-            <a href="../index.html">
-                <img src="../images/Team-Turco-Logo-Header.jpg"
-                class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-               transform hover:scale-110" />
-            </a>
-            <nav>
-                <ul class="font-redwing flex gap-8">
-                    <li><a href="../index.html" class="hover:border-b-2 p-2" data-i18n="nav.home">Home</a></li>
-                    <li><a href="about.html" class="hover:border-b-2 p-2" data-i18n="nav.about">About</a></li>
-                    <li class="border-b-2 border-black hover:border-white relative pb-2" id="athletes-menu">
-                        <button
-                        type="button"
-                        aria-expanded="false"
-                        class="flex gap-2 items-center cursor-pointer"
-                        id="dropdown-athletes-btn">
-                            <p>Athletes</p>
-                            <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" id="athletes-chevron"></i>
-                        </button>
-                        <div class="hidden absolute bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 rounded-md" id="athletes-submenu">
-                            <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>                            
-                            <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
-                        </div>
-                    </li>
-                    <li><a href="coaches.html" class="hover:border-b-2 p-2" data-i18n="nav.coaches"></a></li>
-                    <li><a href="../pages/contact.html" class="hover:border-b-2 p-2" data-i18n="nav.contact">Contact</a></li>
-                </ul>
-            </nav>
-            <div class="flex items-center justify-between hidden md:block">
-                <button id="lang-btn-desktop" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-                transform hover:scale-110 ">
-                    <i class="fa-solid fa-language"></i>
+    <!-- MOBILE PANEL BACKDROP -->
+    <div id="mobile-panel-backdrop" class="md:hidden fixed inset-0 bg-black/60 z-[60] invisible opacity-0 transition-opacity duration-300"></div>
+
+    <!-- SLIDE-IN MOBILE NAV PANEL -->
+    <div id="mobile-panel" class="md:hidden fixed top-0 left-0 h-full w-4/5 bg-zinc-950 text-white flex flex-col z-[70] -translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between px-4 h-14 border-b border-zinc-800 flex-shrink-0">
+            <button id="mobile-panel-close" class="text-lg cursor-pointer p-1" aria-label="Close menu">✕</button>
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+            <div class="w-8"></div>
+        </div>
+        <!-- Nav Links -->
+        <nav class="flex flex-col flex-1 overflow-y-auto">
+            <a href="../index.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.home">HOME</a>
+            <a href="about.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.about">ABOUT</a>
+            <!-- Athletes with inline expand -->
+            <div class="border-b border-zinc-800">
+                <button id="mobile-athletes-toggle" class="font-redwing text-sm px-4 py-4 w-full flex justify-between items-center hover:text-blue-400 transition-colors cursor-pointer">
+                    <span data-i18n="nav.athletes">ATHLETES</span>
+                    <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="mobile-athletes-chevron"></i>
                 </button>
+                <div id="mobile-athletes-submenu" class="hidden bg-zinc-900">
+                    <a href="athletes.html" class="font-redwing text-xs px-8 py-3 flex border-b border-zinc-800/60 text-zinc-400 hover:text-white transition-colors" data-i18n="nav.athletes">Athletes</a>
+                    <a href="high-performance.html" class="font-redwing text-xs px-8 py-3 flex text-zinc-400 hover:text-white transition-colors" data-i18n="nav.high-performance">High Performance</a>
+                </div>
             </div>
+            <a href="coaches.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.coaches">COACHES</a>
+            <a href="contact.html" class="font-redwing text-sm px-4 py-4 hover:text-blue-400 transition-colors" data-i18n="nav.contact">CONTACT</a>
+        </nav>
+        <!-- Bottom Utility Icons -->
+        <div class="px-4 py-5 border-t border-zinc-800 flex-shrink-0 flex items-center gap-6">
+            <button id="panel-lang-btn" class="text-xl cursor-pointer hover:text-blue-400 transition-colors" aria-label="Language">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl hover:text-pink-400 transition-colors" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="contact.html" class="text-xl hover:text-blue-400 transition-colors" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
         </div>
+    </div>
 
-        <!-- LANGUAGE NAV -->
-        <nav class="hidden md:hidden absolute top-full left-4 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-        id="lang-nav">
-            <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
-        </nav>
-
-        <!-- LANGUAGE NAV DESKTOP -->
-        <nav class="hidden absolute top-full right-18 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-        id="lang-nav-desktop">
-            <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
-        </nav>
-
-        <nav
-        id="mobile-nav"
-        class="hidden md:hidden absolute top-full right-1 w-30 bg-black text-white z-50 border border-gray-700 rounded flex flex-col">
-            <a href="../index.html"
-            class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.home"></a>
-            <a href="about.html"
-            class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.about"></a>
-            <a href="athletes.html"
-            class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.athletes"></a>
-            <a href="high-performance.html"
-            class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.high-performance"></a>
-            <a href="coaches.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.coaches"></a>
-            <a href="contact.html" 
-            class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.contact"></a>
-        </nav>
+    <!-- DESKTOP HEADER -->
+    <header class="site-header hidden md:block bg-zinc-950 text-white px-6 py-3 fixed top-0 left-0 w-full z-50">
+        <div class="md:flex mx-4 md:mx-14 items-center justify-between pinned">
+            <a href="../index.html">
+                <div class="flex items-center">
+                    <img src="../images/Team-Turco-Logo-Header.jpg"
+                    class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out
+                    transform hover:scale-110" />
+                    <h1 class="text-xl font-redwing font-bold ml-2 text-center">TEAM TURCO</h1>
+                </div>
+            </a>
+        </div>
     </header>
-    <main className="bg-black">
+
+    <!-- RIGHT SIDEBAR (DESKTOP) -->
+    <aside id="right-sidebar" class="hidden md:flex fixed right-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40 gap-8">
+        <!-- Language -->
+        <div class="relative">
+            <button id="lang-btn-desktop" class="text-xl cursor-pointer transition-transform duration-300 ease-in-out transform hover:scale-110">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <nav class="hidden absolute right-full top-0 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col" id="lang-nav-desktop">
+                <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+            </nav>
+        </div>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <!-- Email -->
+        <a href="contact.html"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+    </aside>
+
+    <!-- LEFT SIDEBAR NAV (DESKTOP) -->
+    <aside id="left-sidebar" class="hidden md:flex fixed left-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40">
+        <nav>
+            <ul class="font-redwing flex flex-col gap-8 text-sm text-center">
+                <li><a href="../index.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.home"></a></li>
+                <li><a href="about.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.about"></a></li>
+                <li class="relative" id="athletes-menu">
+                    <button type="button" aria-expanded="false" class="flex gap-2 items-center justify-center cursor-pointer p-2 w-full hover:text-blue-400 transition-colors duration-300" id="dropdown-athletes-btn">
+                        <p data-i18n="nav.athletes"></p>
+                        <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="athletes-chevron"></i>
+                    </button>
+                    <div class="hidden absolute left-full top-0 bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 whitespace-nowrap" id="athletes-submenu">
+                        <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>
+                        <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
+                    </div>
+                </li>
+                <li><a href="coaches.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.coaches"></a></li>
+                <li><a href="contact.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.contact"></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="bg-black pt-14 md:pt-[72px] md:ml-[115px] md:mr-[115px]">
         <!-- HERO SECTION -->
         <section class="relative overflow-hidden bg-black w-full h-[60vh] md:h-[90vh] flex flex-col justify-center gap-2 border-t-1 border-white">
             <!-- Gradient Overlay -->
@@ -132,13 +177,41 @@
             </div>
         </section>
 
-        <!-- AGENCY DESCRIPTION-->
-        <section id="agency-description" class="relative  overflow-hidden border-t border-gray-300 py-20 md:py-28">
+        <!-- PAGE INDEX -->
+        <section id="about-index" class="bg-zinc-950 border-b border-zinc-800 py-5 px-6 md:px-14">
+            <nav class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-0 sm:divide-x sm:divide-zinc-700">
+                <a href="#agency-description" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group">
+                    <span class="font-[Orbitron] text-xs text-blue-500">01</span>
+                    <span class="text-sm uppercase tracking-wider" data-i18n="about.index.who">Who We Are</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+                <a href="#agency-history" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group">
+                    <span class="font-[Orbitron] text-xs text-blue-500">02</span>
+                    <span class="text-sm uppercase tracking-wider" data-i18n="about.index.started">How It Started</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+                <a href="#goals-values-mission" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group">
+                    <span class="font-[Orbitron] text-xs text-blue-500">03</span>
+                    <span class="text-sm uppercase tracking-wider" data-i18n="about.index.principles">Our Principles</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+            </nav>
+        </section>
+
+        <!-- AGENCY DESCRIPTION: Who We Are -->
+        <section id="agency-description" class="relative overflow-hidden border-t border-gray-300 py-20 md:py-28">
             <div class="absolute inset-0
                 bg-gradient-to-bl from-blue-600/60 via-black/90 to-black">
             </div>
             <div class="absolute -top-10 -right-10 h-44 w-44 rounded-full bg-black/5 blur-2xl"></div>
             <div class="absolute -bottom-12 -left-10 h-52 w-52 rounded-full bg-black/5 blur-2xl"></div>
+
+            <!-- Section Title -->
+            <div class="relative max-w-6xl mx-auto px-6 md:px-12 mb-10 md:mb-14">
+                <span class="font-[Orbitron] text-xs text-blue-400 uppercase tracking-widest">01</span>
+                <h2 class="font-[Orbitron] text-2xl md:text-4xl text-white mt-2" data-i18n="about.section1.title">WHO WE ARE</h2>
+                <p class="font-redwing text-zinc-400 mt-2 text-sm md:text-base" data-i18n="about.section1.subtitle">A sports agency built around the individual</p>
+            </div>
 
             <div class="relative max-w-6xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <div class=" lg:col-span-7">
@@ -158,8 +231,15 @@
             </div>
         </section>
 
-        <!-- AGENCY HISTORY-->
+        <!-- AGENCY HISTORY: Our Journey -->
         <section id="agency-history" class="w-full py-16 md:py-24 border-t border-gray-200">
+            <!-- Section Title -->
+            <div class="max-w-7xl mx-auto px-6 md:px-16 mb-12 md:mb-16">
+                <span class="font-[Orbitron] text-xs text-blue-400 uppercase tracking-widest">02</span>
+                <h2 class="font-[Orbitron] text-2xl md:text-4xl text-white mt-2" data-i18n="about.section2.title">HOW EVERYTHING STARTED</h2>
+                <p class="font-redwing text-zinc-400 mt-2 text-sm md:text-base" data-i18n="about.section2.subtitle">From Rio de Janeiro to the world</p>
+            </div>
+
             <!-- BLOCK 1 -->
             <div id="agency-history-block-1" class="max-w-7xl mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center gap-12">
 
@@ -214,7 +294,7 @@
 
             </div>
         </section>
-        <!-- PHILOSOPHY -->
+        <!-- PHILOSOPHY: Our Philosophy -->
         <section class="bg-[url('../images/Athletes-TeamTurco/diogo-and-grandmas-seat.jpeg')] bg-[position:50%_12%] md:bg-[position:50%_8%] transition duration-500 brightness-70 hover:brightness-85 rounded-xl bg-cover bg-no-repeat my-10 text-center mx-4 md:mx-16 min-h-[22rem] md:min-h-[28rem] px-2 md:px-6 flex items-center justify-center">
             <div id="philosophy"class="w-full max-w-3xl text-white">
                 <h2 class="font-[Orbitron] text-xl md:text-2xl p-4 bg-blue-600/70 rounded-md text-white mx-auto" data-i18n="breath-about">"Individuality and meaningful relationships are at the heart of everything we do."</h2>
@@ -227,8 +307,16 @@
                 </div>
             </div>
         </section>
-        <!-- GOALS, VALUES, MISSION -->
-        <section id="goals-values-mission" class="flex flex-col md:flex-row mx-10 justify-evenly gap-2 pt-24">
+        <!-- GOALS, VALUES, MISSION: Our Principles -->
+        <section id="goals-values-mission" class="mx-10 pt-12">
+            <!-- Section Title -->
+            <div class="mb-10">
+                <span class="font-[Orbitron] text-xs text-blue-400 uppercase tracking-widest">03</span>
+                <h2 class="font-[Orbitron] text-2xl md:text-4xl text-white mt-2" data-i18n="about.section3.title">OUR PRINCIPLES</h2>
+                <p class="font-redwing text-zinc-400 mt-2 text-sm md:text-base" data-i18n="about.section3.subtitle">Mission · Values · Goals</p>
+            </div>
+            <!-- Cards -->
+            <div class="flex flex-col md:flex-row justify-evenly gap-2">
             <!-- Our Mission -->
             <div class="flex flex-col gap-2 flex-shrink-0 w-full md:w-1/3 bg-blue-600 border border-zinc-800 rounded-xl p-6 md:p-8 text-white">
                 <button class="card-trigger w-full flex items-center justify-between gap-2 cursor-pointer">
@@ -264,6 +352,7 @@
                 <div class="card-body">
                     <p class="font-redwing text-sm pt-2" data-i18n="goal-description">To expand Team Turco across Brazil, Spain, Sweden, and beyond — building a global network of elite trainers and transform lives through sports.</p>
                 </div>
+            </div>
             </div>
         </section>
         <section class="relative h-[60vh] md:h-[80vh] overflow-hidden my-20">
