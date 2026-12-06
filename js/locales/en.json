@@ -1,14 +1,17 @@
 {
-    "nav.home": "Home",
-    "nav.about": "About",
-    "nav.athletes": "Athletes",
-    "nav.high-performance": "High Performance",
-    "nav.coaches": "Coaches",
-    "nav.contact": "Contact",
+    "nav.home": "HOME",
+    "nav.about": "ABOUT",
+    "nav.athletes": "ATHLETES",
+    "nav.high-performance": "HIGH PERFORMANCE",
+    "nav.coaches": "COACHES",
+    "nav.contact": "CONTACT",
     
-    "hero.title":"BUILT FOR PEOPLE. DRIVEN BY COMMUNITY.",
+    "hero.title":"BUILT FOR PEOPLE.",
+    "hero.subtitle":"DRIVEN BY COMMUNITY.",
     "hero.btn":"EXPLORE TEAM TURCO",
-
+    "hero.stat-athletes": "Athletes",
+    "hero.stat-countries": "Countries",
+    "hero.stat-medals": "Medals",
     "breath-title":"Join Team Turco",
     "breath.text_one":"We help people transform their lives through movement, discipline, and sport.",
     "breath.text_two":"From mental resilience to physical well-being, our team supports every stage of your personal and athletic journey.",    
@@ -59,11 +62,11 @@
     "coaches.hero.title": "Our Team & Partners",
     "coaches.hero.subtitle": "Dedicated coaches and trusted specialists working side by side to help you reach your full potential.",
 
-    "trainers.title":"Meet Our Coaches",
+    "trainers.title":"OUR COACHES",
     "trainers.text_one":"Dedicated coaches and trusted specialists working together to support your growth.",
     "trainers.text_two":"From fitness to nutrition and mental performance specialist",
     "trainers.cta":"MEET OUR TEAM",
-    "partners.title":"Our Partners",
+    "partners.title":"OUR PARTNERS",
     "partners.text_one":"Trusted specialists who support performance, health, and long-term athletic growth.",
     "partners.cta":"MEET OUR PARTNERS",
 
@@ -130,6 +133,10 @@
     "partners-title": "Our Partners",
     "partner.text_one": "Beyond our core team, we work alongside highly skilled professionals committed to supporting your journey every step of the way.",
 
+    "collaborators-title": "OUR COLLABORATIONS",
+    "collaborators-Subtitle": "Sponsorships and collaborations",
+    "collaborators-coming-soon": "Coming Soon",
+
     "join-label": "Team Turco",
     "join-cta": "Join Team Turco",
     "join-description":"Start your journey with a team focused on performance, discipline, and long-term growth.",
@@ -143,6 +150,16 @@
     "about-bullet-one": "Physical: Personalized training, strategic injury prevention and recovery optimization",
     "about-bullet-two": "Mental: Habits development, mental resilience, and strong frame of mind foundations",
     "about-bullet-three": "Strategically: Long-term career/wellness management",
+
+    "about.index.who": "Who We Are",
+    "about.index.started": "How It Started",
+    "about.index.principles": "Our Principles",
+    "about.section1.title": "Who We Are",
+    "about.section1.subtitle": "A sports agency built around the individual",
+    "about.section2.title": "How Everything Started",
+    "about.section2.subtitle": "From Rio de Janeiro to the world",
+    "about.section3.title": "Our Principles",
+    "about.section3.subtitle": "Mission · Values · Goals",
 
     "agency-history-title_one":  "It all started in the tropical city of Rio de Janeiro",
     "agency-history-description_one": "Team Turco was founded by Diogo Turco with a clear vision —",

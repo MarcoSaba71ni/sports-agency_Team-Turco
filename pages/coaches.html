@@ -18,312 +18,393 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
-    <body>
-    <header class="site-header bg-zinc-950 text-white px-6 py-3 relative sticky top-0 z-50">
-        <!-- MOBILE HEADER DIV-->
-        <div class="flex items-center justify-between md:hidden">
-            <button id="lang-btn" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-               transform hover:scale-110 ">
+    <body class="bg-black">
+    <!-- MOBILE TOP BAR (visible only on mobile) -->
+    <div id="mobile-top-bar" class="md:hidden fixed top-0 left-0 right-0 h-14 text-white flex items-center justify-between px-4 z-50 transition-colors duration-300">
+        <button id="mobile-hamburger" class="text-2xl cursor-pointer p-1" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="../index.html" class="flex items-center gap-2">
+            <img src="../images/Team-Turco-Logo-Header.jpg" class="w-9 h-9 object-cover" />
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+        </a>
+        <div class="flex items-center gap-3">
+            <button id="mobile-lang-btn" class="text-xl cursor-pointer" aria-label="Language">
                 <i class="fa-solid fa-language"></i>
             </button>
-            <a href="../index.html">
-                <img src="../images/Team-Turco-Logo-Header.jpg"
-                class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-               transform hover:scale-110" />
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
             </a>
-            <button id="dropdown-btn" class="text-3xl cursor-pointer">☰</button>
         </div>
+    </div>
 
-        <!-- DESKTOP HEADER DIV-->
-        <div class="hidden md:flex mx-4 md:mx-14 items-center justify-between">
-            <a href="../index.html">
-                <img src="../images/Team-Turco-Logo-Header.jpg"
-                class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out 
-               transform hover:scale-110" />
-            </a>
-            <nav>
-                <ul class="font-redwing flex gap-8">
-                    <li><a href="../index.html" class="hover:border-b-2 p-2" data-i18n="nav.home"></a></li>
-                    <li><a href="about.html" class="hover:border-b-2 p-2" data-i18n="nav.about"></a></li>
-                    <li class="border-b-2 border-black hover:border-white relative pb-2" id="athletes-menu">
-                        <button
-                        type="button"
-                        aria-expanded="false"
-                        class="flex gap-2 items-center cursor-pointer"
-                        id="dropdown-athletes-btn">
-                            <p data-i18n="nav.athletes"></p>
-                            <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" id="athletes-chevron"></i>
-                        </button>
-                        <div class="hidden absolute bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 rounded-md" id="athletes-submenu">
-                            <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>
-                            <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
-                        </div>
-                    </li>
-                    <li><a href="coaches.html" class="hover:border-b-2 p-2" data-i18n="nav.coaches"></a></li>
-                    <li><a href="contact.html" class="hover:border-b-2 p-2" data-i18n="nav.contact"></a></li>
-                </ul>
-            </nav>
-            <div class="flex items-center justify-between hidden md:block">
-                <button id="lang-btn-desktop" class="text-3xl cursor-pointer transition-transform duration-300 ease-in-out 
-                transform hover:scale-110 ">
-                    <i class="fa-solid fa-language"></i>
+    <!-- MOBILE LANG DROPDOWN -->
+    <nav id="mobile-lang-nav" class="md:hidden fixed top-14 right-4 w-14 bg-black text-white border border-gray-700 rounded flex-col z-[80] hidden">
+        <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+        <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+    </nav>
+
+    <!-- MOBILE PANEL BACKDROP -->
+    <div id="mobile-panel-backdrop" class="md:hidden fixed inset-0 bg-black/60 z-[60] invisible opacity-0 transition-opacity duration-300"></div>
+
+    <!-- SLIDE-IN MOBILE NAV PANEL -->
+    <div id="mobile-panel" class="md:hidden fixed top-0 left-0 h-full w-4/5 bg-zinc-950 text-white flex flex-col z-[70] -translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between px-4 h-14 border-b border-zinc-800 flex-shrink-0">
+            <button id="mobile-panel-close" class="text-lg cursor-pointer p-1" aria-label="Close menu">✕</button>
+            <span class="font-redwing text-sm font-bold tracking-wide">TEAM TURCO</span>
+            <div class="w-8"></div>
+        </div>
+        <!-- Nav Links -->
+        <nav class="flex flex-col flex-1 overflow-y-auto">
+            <a href="../index.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.home">HOME</a>
+            <a href="about.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.about">ABOUT</a>
+            <!-- Athletes with inline expand -->
+            <div class="border-b border-zinc-800">
+                <button id="mobile-athletes-toggle" class="font-redwing text-sm px-4 py-4 w-full flex justify-between items-center hover:text-blue-400 transition-colors cursor-pointer">
+                    <span data-i18n="nav.athletes">ATHLETES</span>
+                    <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="mobile-athletes-chevron"></i>
                 </button>
+                <div id="mobile-athletes-submenu" class="hidden bg-zinc-900">
+                    <a href="athletes.html" class="font-redwing text-xs px-8 py-3 flex border-b border-zinc-800/60 text-zinc-400 hover:text-white transition-colors" data-i18n="nav.athletes">Athletes</a>
+                    <a href="high-performance.html" class="font-redwing text-xs px-8 py-3 flex text-zinc-400 hover:text-white transition-colors" data-i18n="nav.high-performance">High Performance</a>
+                </div>
             </div>
+            <a href="coaches.html" class="font-redwing text-sm px-4 py-4 border-b border-zinc-800 hover:text-blue-400 transition-colors" data-i18n="nav.coaches">COACHES</a>
+            <a href="contact.html" class="font-redwing text-sm px-4 py-4 hover:text-blue-400 transition-colors" data-i18n="nav.contact">CONTACT</a>
+        </nav>
+        <!-- Bottom Utility Icons -->
+        <div class="px-4 py-5 border-t border-zinc-800 flex-shrink-0 flex items-center gap-6">
+            <button id="panel-lang-btn" class="text-xl cursor-pointer hover:text-blue-400 transition-colors" aria-label="Language">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer" class="text-xl hover:text-pink-400 transition-colors" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="contact.html" class="text-xl hover:text-blue-400 transition-colors" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
         </div>
+    </div>
 
-        <!-- LANGUAGE NAV -->
-        <nav class="hidden md:hidden absolute top-full left-4 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-        id="lang-nav">
-            <button data-lang="en" class="lang-btn-option flex items-center gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="es" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="pt" class="lang-btn-option flex items-center gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
-        </nav>
-
-        <!-- LANGUAGE NAV DESKTOP -->
-        <nav class="hidden absolute top-full right-18 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col"
-        id="lang-nav-desktop">
-            <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
-            <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-sm cursor-pointer ">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
-        </nav>
-
-        <nav
-        id="mobile-nav"
-        class="hidden md:hidden absolute top-full right-1 w-30 bg-black text-white z-50 border border-gray-700 rounded flex flex-col">
-            <a href="../index.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.home"></a>
-            <a href="about.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.about"></a>
-            <a href="athletes.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.athletes"></a>
-            <a href="high-performance.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.high-performance"></a>
-            <a href="coaches.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.coaches"></a>
-            <a href="contact.html" class="p-2 pl-2 hover:bg-white hover:text-black text-sm" data-i18n="nav.contact"></a>
-        </nav>
+    <!-- DESKTOP HEADER -->
+    <header class="site-header hidden md:block bg-zinc-950 text-white px-6 py-3 fixed top-0 left-0 w-full z-50">
+        <div class="md:flex mx-4 md:mx-14 items-center justify-between pinned">
+            <a href="../index.html">
+                <div class="flex items-center">
+                    <img src="../images/Team-Turco-Logo-Header.jpg"
+                    class="w-12 h-12 object-cover transition-transform duration-300 ease-in-out
+                    transform hover:scale-110" />
+                    <h1 class="text-xl font-redwing font-bold ml-2 text-center">TEAM TURCO</h1>
+                </div>
+            </a>
+        </div>
     </header>
 
-    <main>
+    <!-- RIGHT SIDEBAR (DESKTOP) -->
+    <aside id="right-sidebar" class="hidden md:flex fixed right-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40 gap-8">
+        <!-- Language -->
+        <div class="relative">
+            <button id="lang-btn-desktop" class="text-xl cursor-pointer transition-transform duration-300 ease-in-out transform hover:scale-110">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <nav class="hidden absolute right-full top-0 w-13 bg-black text-white z-50 border border-gray-700 rounded flex flex-col" id="lang-nav-desktop">
+                <button data-lang="en" class="lang-btn-option flex gap-1 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">EN<img src="../images/flags/england-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="es" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">ES<img src="../images/flags/spain-flag.png" class="w-4 h-4 object-cover align-middle"/></button>
+                <button data-lang="pt" class="lang-btn-option flex gap-2 p-2 pl-2 hover:bg-white hover:text-black text-xs cursor-pointer">PT<img src="../images/flags/Flag_of_Brazil.svg" class="w-4 h-4 object-cover align-middle"/></button>
+            </nav>
+        </div>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/7eam7urco/" target="_blank" rel="noopener noreferrer"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <!-- Email -->
+        <a href="contact.html"
+           class="text-xl transition-transform duration-300 ease-in-out transform hover:scale-110">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+    </aside>
+
+    <!-- LEFT SIDEBAR NAV (DESKTOP) -->
+    <aside id="left-sidebar" class="hidden md:flex fixed left-0 top-0 h-screen w-[115px] text-white flex-col items-center justify-center z-40">
+        <nav>
+            <ul class="font-redwing flex flex-col gap-8 text-sm text-center">
+                <li><a href="../index.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.home"></a></li>
+                <li><a href="about.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.about"></a></li>
+                <li class="relative" id="athletes-menu">
+                    <button type="button" aria-expanded="false" class="flex gap-2 items-center justify-center cursor-pointer p-2 w-full hover:text-blue-400 transition-colors duration-300" id="dropdown-athletes-btn">
+                        <p data-i18n="nav.athletes"></p>
+                        <i class="fa-solid fa-chevron-right text-xs transition-transform duration-300" id="athletes-chevron"></i>
+                    </button>
+                    <div class="hidden absolute left-full top-0 bg-black z-50 text-white rounded border border-gray-700 flex flex-col gap-2 whitespace-nowrap" id="athletes-submenu">
+                        <a href="athletes.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.athletes"></a>
+                        <a href="high-performance.html" class="hover:bg-white hover:text-black p-2 duration-300 text-sm" data-i18n="nav.high-performance"></a>
+                    </div>
+                </li>
+                <li><a href="coaches.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.coaches"></a></li>
+                <li><a href="contact.html" class="hover:text-blue-400 transition-colors duration-300 p-2 block" data-i18n="nav.contact"></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="pt-14 md:pt-[72px] md:ml-[115px] md:mr-[115px]">
 
         <!-- HERO SECTION -->
-        <section class="relative h-[60vh] md:h-[80vh] overflow-hidden">
+        <section id="hero-section" class="relative h-[60vh] md:h-[80vh] overflow-hidden">
+
+            <!-- SLIDES DIV -->
             <div class="absolute inset-0">
-                <img src="../images/Trainers-TeamTurco/Diogo-img4-Copy.jpeg" alt="Nelson Turco"
-                class="w-full h-full object-cover object-[30%_65%] sm:object-[center_40%]">
+                <img 
+                id="hero-img"
+                src="../images/Trainers-TeamTurco/Diogo-img1.jpeg"
+                class="w-full h-full object-cover object-[center_65%] transition-opacity duration-1000 opacity-70">
             </div>
-            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center text-white px-4 bg-black/30">
-                <h1 class="font-[Orbitron] text-3xl sm:text-5xl" data-i18n="coaches.hero.title">Our Team & Partners</h1>
-                <p class="font-redwing hidden sm:block text-white opacity-90 mt-4 max-w-2xl" data-i18n="coaches.hero.subtitle">Dedicated coaches and trusted specialists working side by side to help you reach your full potential.</p>
+
+
+            <!-- STATIC OVERLAY -->
+            <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white">
+                <h1 class="font-redwing font-bold text-xl text-black md:text-3xl uppercase mb-2 sm:mb-4" data-i18n="coaches.hero.title">
+                </h1>
+                <a
+                href="pages/about.html"
+                class="font-redwing text-xs sm:text-sm uppercase hover:bg-white hover:text-black transition-transform duration-300 bg-black px-2 py-1 sm:px-3 sm:py-2 rounded">
+                <span data-i18n="hero.btn"></span>
+                </a>
+            </div>
+        </section>
+        <!-- HERO SUBTITLE AND LINKS -->
+        <section class="bg-zinc-950 border-b border-zinc-800 py-6 px-6 md:px-14">
+            <p class="font-redwing text-zinc-400 text-center text-sm mb-5" data-i18n="coaches.hero.subtitle"></p>
+            <nav class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-0 sm:divide-x sm:divide-zinc-700">
+                <a href="#trainers-section" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group cursor-pointer">
+                    <span class="font-[Orbitron] text-xs text-blue-500">01</span>
+                    <span class="text-sm uppercase tracking-wider" data-i18n="trainers.title">Meet Our Coaches</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+                <a href="#partners" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group cursor-pointer">
+                    <span class="font-[Orbitron] text-xs text-blue-500">02</span>
+                    <span class="text-sm uppercase tracking-wider" data-i18n="partners.title">Our Partners</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+                <a href="#collaborators-section" class="sm:px-10 font-redwing text-white hover:text-blue-400 transition-colors duration-300 flex items-center gap-3 group cursor-pointer">
+                    <span class="font-[Orbitron] text-xs text-blue-500">03</span>
+                    <span data-i18n="collaborators-title" class="text-sm uppercase tracking-wider">OUR COLLABORATORS</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-600 group-hover:text-blue-400 transition-colors duration-300"></i>
+                </a>
+            </nav>
+        </section>
+
+        <!-- TRAINERS PROFILES -->
+        <section>
+            <div class="container mx-auto my-24 ">
+                <div class="text-center mb-12">
+                    <h2 class="font-[Orbitron] text-2xl sm:text-4xl text-white text-center" data-i18n="trainers.title">OUR COACHES</h2>
+                    <P class="font-redwing text-sm md:text-lg opacity-90 mx-8 text-center  text-blue-500" data-i18n="trainers.text_one"></P>                    
+                </div>
+
+                <div class="flex flex-col gap-4">
+                <!-- Trainer Card: Diogo -->
+                <div class="bg-zinc-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
+                    <button id="diogo-card-toggle" type="button" aria-expanded="false"
+                        class="w-full px-5 py-4 flex items-center justify-between cursor-pointer group border-b border-zinc-800">
+                        <div class="text-left">
+                            <h3 class="font-redwing text-xl text-white">Diogo Turco</h3>
+                            <p class="font-redwing text-xs text-blue-500 mt-0.5">Trainer & CEO · Barcelona, Spain</p>
+                        </div>
+                        <i id="diogo-card-chevron" class="fa-solid fa-chevron-down text-zinc-400 group-hover:text-blue-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="diogo-card" class="hidden px-5 py-5 flex flex-col md:flex-row gap-6">
+                        <img src="../images/Trainers-TeamTurco/Diogo-img6-Copy.jpeg" class="w-full md:w-55 h-40 sm:h-70 object-cover rounded-md flex-shrink-0">
+                        <div class="text-white flex flex-col gap-4">
+                            <div class="flex flex-row justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-barcelona">Barcelona, Spain</span></p>
+                                    <p class="font-redwing text-sm sm:text-lg flex flex-start" data-i18n="diogo-occupation">Trainer & CEO</p>
+                                </div>
+                                <div class="mt-2">
+                                    <button id="contact-toggle-diogo" type="button" aria-expanded="false"
+                                        class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                        <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
+                                        <i id="contact-arrow-diogo" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                                    </button>
+                                    <div id="contact-panel-diogo" class="hidden mt-2 space-y-2">
+                                        <a href="mailto:diogo@teamturco.com"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <i class="fa-solid text-xs fa-envelope fa-at"></i><span>Email</span>
+                                        </a>
+                                        <a href="https://instagram.com/teamturco" target="_blank" rel="noopener noreferrer"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" aria-expanded="false"
+                                class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
+                                <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="trainer-details-panel hidden md:block">
+                                <p class="text-left font-redwing text-xs sm:text-sm" data-i18n="diogo-description">With over 10 years of experience working with clients across different ages, backgrounds, and performance levels, Diogo has developed a distinctive approach to human development and athletic performance.</p>
+                                <ul class="flex flex-col gap-2 text-md pl-4 pt-6 font-redwing list-disc">
+                                    <li class="text-xs" data-i18n="diogo-bullet-one">Former Professional Football Player</li>
+                                    <li class="text-xs" data-i18n="diogo-bullet-two">10+ Years in Elite Competitive Environments</li>
+                                    <li class="text-xs" data-i18n="diogo-bullet-three">International Fitness Training Experience</li>
+                                    <li class="text-xs" data-i18n="diogo-bullet-four">Specialist in Athletic Performance Development</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trainer Card: Marcelo Cabral-->
+                <div class="bg-zinc-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
+                    <button id="marcelo-card-toggle" type="button" aria-expanded="false"
+                        class="w-full px-5 py-4 flex items-center justify-between cursor-pointer group border-b border-zinc-800">
+                        <div class="text-left">
+                            <h3 class="font-redwing text-xl text-white">Marcelo Cabral</h3>
+                            <p class="font-redwing text-xs text-blue-500 mt-0.5">Trainer · Rio de Janeiro, Brazil</p>
+                        </div>
+                        <i id="marcelo-card-chevron" class="fa-solid fa-chevron-down text-zinc-400 group-hover:text-blue-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="marcelo-card" class="hidden px-5 py-5 flex flex-col md:flex-row gap-6">
+                        <img src="../images/Players-TeamTurco/Marcelo-Cabral_img00.jpeg" class="w-full md:w-55 h-40 sm:h-70 object-[center_top] object-cover rounded-md flex-shrink-0">
+                        <div class="text-white flex flex-col gap-4">
+                            <div class="flex flex-row justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
+                                    <p class="font-redwing text-sm" data-i18n="marcelo-occupation">Trainer</p>
+                                </div>
+                                <div>
+                                    <button id="contact-toggle-marcelo" type="button" aria-expanded="false"
+                                        class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer mt-2">
+                                        <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
+                                        <i id="contact-arrow-marcelo" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                                    </button>
+                                    <div id="contact-panel-marcelo" class="hidden mt-2 space-y-2">
+                                        <a href="mailto:marcelo@example.com"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <i class="fa-solid fa-at"></i><span>Email</span>
+                                        </a>
+                                        <a href="https://www.instagram.com/mcabral21/" target="_blank" rel="noopener noreferrer"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" aria-expanded="false"
+                                class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
+                                <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="trainer-details-panel hidden md:block">
+                                <p class="text-left font-redwing text-xs" data-i18n="marcelo-description">Specialized in working with football players, backed by a successful professional career across multiple countries. With over 15 years of elite competitive experience, Marcelo understands the physical and mental demands of high-performance sport.</p>
+                                <ul class="flex flex-col gap-2 pl-4 pt-4 font-redwing list-disc">
+                                    <li class="text-xs" data-i18n="marcelo-bullet-one">Former Professional Football Player</li>
+                                    <li class="text-xs" data-i18n="marcelo-bullet-two">10+ Years in Elite Competitive Environments</li>
+                                    <li class="text-xs" data-i18n="marcelo-bullet-three">International Playing Experience</li>
+                                    <li class="text-xs" data-i18n="marcelo-bullet-four">Specialist in Athletic Performance Development</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trainer Card: Nelson -->
+                <div class="bg-zinc-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
+                    <button id="nelson-card-toggle" type="button" aria-expanded="false"
+                        class="w-full px-5 py-4 flex items-center justify-between cursor-pointer group border-b border-zinc-800">
+                        <div class="text-left">
+                            <h3 class="font-redwing text-xl text-white">Nelson Turco</h3>
+                            <p class="font-redwing text-xs text-blue-500 mt-0.5">Trainer & Physical Educator · Rio de Janeiro, Brazil</p>
+                        </div>
+                        <i id="nelson-card-chevron" class="fa-solid fa-chevron-down text-zinc-400 group-hover:text-blue-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="nelson-card" class="hidden px-5 py-5 flex flex-col md:flex-row gap-6">
+                        <img src="../images/Trainers-TeamTurco/nelson-turco-barcelona-stadium.jpeg" alt="Nelson Turco"
+                        class="w-full md:w-55 h-40 sm:h-70 object-[center_30%] object-cover flex-shrink-0 rounded-md">
+                        <div class="text-white flex flex-col gap-4">
+                            <div class="flex flex-row justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
+                                    <p class="font-redwing text-sm">Trainer &bull; Physical Educator</p>
+                                </div>
+                                <div class="mt-2">
+                                    <button id="contact-toggle-nelson" type="button" aria-expanded="false"
+                                        class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                        <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
+                                        <i id="contact-arrow-nelson" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                                    </button>
+                                    <div id="contact-panel-nelson" class="hidden mt-2 space-y-2">
+                                        <a href="mailto:nelson@teamturco.com"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <i class="fa-solid fa-at"></i><span>Email</span>
+                                        </a>
+                                        <a href="https://www.instagram.com/antonionelsondiqueturco/" target="_blank" rel="noopener noreferrer"
+                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" aria-expanded="false"
+                                class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                <span class="font-redwing text-xs uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
+                                <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="trainer-details-panel hidden md:block">
+                                <p class="text-left font-redwing text-xs">With over 20 years of experience in physical education and human development, Nelson Turco has dedicated his career to supporting people across every stage of life. His holistic approach combines football science, personal training, rehabilitation support, and long-term healthy lifestyle habits.</p>
+                                <ul class="flex flex-col gap-2 pl-4 pt-4 font-redwing list-disc">
+                                    <li class="text-xs">20+ Years in Physical Education (UERJ)</li>
+                                    <li class="text-xs">Football Science Postgraduate Specialist</li>
+                                    <li class="text-xs">13+ Years Supporting Older Adults &amp; Autonomy</li>
+                                    <li class="text-xs">Experience in Professional Football Clubs Including Flamengo</li>
+                                    <li class="text-xs">Hospital, Retirement Home &amp; Personal Training Expertise</li>
+                                    <li class="text-xs">Co-Founder of Team Turco &amp; Mentor in Human Development</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- TRAINERS SECTION (collapsible) -->
-        <section class="relative h-[60vh] md:h-[80vh] overflow-hidden mt-20">
-            <div class="absolute inset-0 brightness-50">
-                <img src="../images/Athletes-TeamTurco/resting-traction-diogo-athlete.jpeg"
-                class="w-full h-[80vh] object-cover object-[30%_65%] sm:object-[center_40%]">
-            </div>
-            <div class="overlay-text absolute inset-0 z-20 grid grid-rows-3 text-center text-white px-4 h-full">
-                <div></div>
-                <div class="flex flex-col items-center justify-center">
-                    <h2 class="font-[Orbitron] text-2xl sm:text-4xl text-center" data-i18n="trainers.title">Meet Our Coaches</h2>
-                    <p class="font-redwing hidden sm:block text-white" data-i18n="trainers.text_one">Dedicated professionals working together to support your growth.</p>
-                </div>
-                <div class="flex items-end justify-center pb-6 md:pb-2">
-                    <button class="p-2 rounded-md mx-auto flex flex-col gap-1 text-xs py-2 text-white
-                    transform transition-transform duration-300 ease-out hover:scale-110 cursor-pointer"
-                    id="show-more-btn_profile">
-                        <p data-i18n="show-more-btn">Show More</p>
-                        <i class="fa-solid fa-chevron-down fa-xl" style="color:white"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
 
-        <!-- TRAINERS PROFILES (hidden by default) -->
-        <div class="bg-black flex flex-col gap-12 px-12 md:px-24 pt-24 hidden" id="trainers-profiles">
-
-            <!-- Trainer Card: Diogo -->
-            <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-            transition-all duration-300 hover:scale-[1.02]
-            hover:shadow-2xl hover:shadow-green-500/20">
-                <img src="../images/Trainers-TeamTurco/Diogo-img6-Copy.jpeg" class="w-full md:w-55 h-70 object-cover rounded-md flex-shrink-0">
-                <div class="text-white flex flex-col gap-4 pt-4">
-                    <div class="flex flex-row justify-between">
-                        <div>
-                            <h3 class="font-redwing text-3xl">Diogo Turco</h3>
-                            <p class="text-gray-400 text-xl"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-barcelona">Barcelona, Spain</span></p>
-                            <p class="font-redwing text-xl" data-i18n="diogo-occupation">Trainer & CEO</p>
-                        </div>
-                        <div class="mt-2">
-                            <button id="contact-toggle-diogo" type="button" aria-expanded="false"
-                                class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
-                                <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
-                                <i id="contact-arrow-diogo" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                            </button>
-                            <div id="contact-panel-diogo" class="hidden mt-2 space-y-2">
-                                <a href="mailto:diogo@teamturco.com"
-                                    class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <i class="fa-solid fa-at"></i><span>Email</span>
-                                </a>
-                                <a href="https://instagram.com/teamturco" target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" aria-expanded="false"
-                        class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
-                        <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
-                        <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                    </button>
-                    <div class="trainer-details-panel hidden md:block">
-                        <p class="font-redwing text-md" data-i18n="diogo-description">With over 10 years of experience working with clients across different ages, backgrounds, and performance levels, Diogo has developed a distinctive approach to human development and athletic performance.</p>
-                        <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
-                            <li data-i18n="diogo-bullet-one">Former Professional Football Player</li>
-                            <li data-i18n="diogo-bullet-two">10+ Years in Elite Competitive Environments</li>
-                            <li data-i18n="diogo-bullet-three">International Fitness Training Experience</li>
-                            <li data-i18n="diogo-bullet-four">Specialist in Athletic Performance Development</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trainer Card: Marcelo -->
-            <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-                transition-all duration-300 hover:scale-[1.02]
-                hover:shadow-2xl hover:shadow-green-500/20">
-                <img src="../images/Players-TeamTurco/Marcelo-Cabral_img00.jpeg" class="w-full md:w-55 h-70 object-cover rounded-md flex-shrink-0">
-                <div class="text-white flex flex-col gap-4 pt-4">
-                    <div class="flex flex-row justify-between">
-                        <div>
-                            <h3 class="font-redwing text-3xl">Marcelo Cabral</h3>
-                            <p class="text-xl text-gray-400"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
-                            <p class="font-redwing text-xl" data-i18n="marcelo-occupation">Trainer</p>
-                        </div>
-                        <div>
-                            <button id="contact-toggle-marcelo" type="button" aria-expanded="false"
-                                class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer mt-2">
-                                <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
-                                <i id="contact-arrow-marcelo" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                            </button>
-                            <div id="contact-panel-marcelo" class="hidden mt-2 space-y-2">
-                                <a href="mailto:marcelo@example.com"
-                                    class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <i class="fa-solid fa-at"></i><span>Email</span>
-                                </a>
-                                <a href="https://www.instagram.com/mcabral21/" target="_blank" rel="noopener noreferrer"
-                                    class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" aria-expanded="false"
-                        class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
-                        <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
-                        <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                    </button>
-                    <div class="trainer-details-panel hidden md:block">
-                        <p class="font-redwing text-md" data-i18n="marcelo-description">Specialized in working with football players, backed by a successful professional career across multiple countries. With over 15 years of elite competitive experience, Marcelo understands the physical and mental demands of high-performance sport.</p>
-                        <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
-                            <li data-i18n="marcelo-bullet-one">Former Professional Football Player</li>
-                            <li data-i18n="marcelo-bullet-two">10+ Years in Elite Competitive Environments</li>
-                            <li data-i18n="marcelo-bullet-three">International Playing Experience</li>
-                            <li data-i18n="marcelo-bullet-four">Specialist in Athletic Performance Development</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trainer Card: Nelson -->
-            <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-            transition-all duration-300 hover:scale-[1.02]
-            hover:shadow-2xl hover:shadow-green-500/20">
-                <img src="../images/Trainers-TeamTurco/nelson-turco-barcelona-stadium.jpeg" alt="Nelson Turco"
-                class="w-full md:w-55 h-70 object-cover flex-shrink-0 rounded-md">
-                <div class="text-white flex flex-col gap-4 pt-4">
-                    <div class="flex flex-row justify-between">
-                        <div>
-                            <h3 class="font-redwing text-3xl">Nelson Turco</h3>
-                            <p class="text-gray-400 text-xl"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
-                            <p class="font-redwing text-xl">Trainer &bull; Physical Educator</p>
-                        </div>
-                        <div class="mt-2">
-                            <button id="contact-toggle-nelson" type="button" aria-expanded="false"
-                                class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
-                                <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
-                                <i id="contact-arrow-nelson" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                            </button>
-                            <div id="contact-panel-nelson" class="hidden mt-2 space-y-2">
-                                <a href="mailto:nelson@teamturco.com"
-                                    class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <i class="fa-solid fa-at"></i><span>Email</span>
-                                </a>
-                                <a href="https://www.instagram.com/antonionelsondiqueturco/" target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                    <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" aria-expanded="false"
-                        class="trainer-details-toggle md:hidden w-full flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
-                        <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="more-info-toggle">More Info</span>
-                        <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
-                    </button>
-                    <div class="trainer-details-panel hidden md:block">
-                        <p class="font-redwing text-md">With over 20 years of experience in physical education and human development, Nelson Turco has dedicated his career to supporting people across every stage of life. His holistic approach combines football science, personal training, rehabilitation support, and long-term healthy lifestyle habits.</p>
-                        <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
-                            <li>20+ Years in Physical Education (UERJ)</li>
-                            <li>Football Science Postgraduate Specialist</li>
-                            <li>13+ Years Supporting Older Adults &amp; Autonomy</li>
-                            <li>Experience in Professional Football Clubs Including Flamengo</li>
-                            <li>Hospital, Retirement Home &amp; Personal Training Expertise</li>
-                            <li>Co-Founder of Team Turco &amp; Mentor in Human Development</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Show Less button -->
-            <button class="p-2 rounded-md mx-auto flex flex-col justify-end gap-1 text-xs
-                transform transition-transform duration-300 ease-out hover:scale-110 cursor-pointer"
-                id="show-less-btn_profile">
-                <i class="fa-solid fa-chevron-up fa-xl" style="color: grey;"></i>
-                <p class="text-white" data-i18n="show-less-btn">Show Less</p>
-            </button>
-        </div>
 
         <!-- PARTNERS SECTION -->
         <section id="partners">
             <div class="flex flex-col items-center justify-center my-20 gap-4">
-                <h2 class="font-[Orbitron] text-2xl sm:text-4xl" data-i18n="partners-title"></h2>
-                <p class="font-redwing text-sm md:text-lg opacity-90 mx-8 text-center max-w-3xl" data-i18n="partner.text_one"></p>
-                <div class="flex flex-col gap-12 w-full max-w-6xl mx-auto px-12 lg:px-12">
-
+                <h2 class="font-[Orbitron] text-2xl sm:text-4xl text-white/80" data-i18n="partners-title"></h2>
+                <p class="font-redwing text-sm md:text-lg opacity-90 mx-8 text-center max-w-3xl text-blue-500" data-i18n="partner.text_one"></p>
+                <div class="flex flex-col gap-4 w-full max-w-6xl mx-auto px-6 lg:px-12">
                     <!-- Partner Card: Magno -->
                     <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-                    transition-all duration-300 hover:scale-[1.02]
-                    hover:shadow-2xl hover:shadow-green-500/20">
-                        <img src="../images/Trainers-TeamTurco/Magno-Cerqueira_pic.jpeg" class="w-full md:w-55 h-70 object-cover sm:object-[center_60%] rounded-md flex-shrink-0">
+                        transition-all duration-300 hover:shadow-lg transition-shadow duration-300 shadow-blue-500
+                        hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
+                        <img src="../images/Trainers-TeamTurco/Magno-Cerqueira_pic.jpeg"
+                            class="w-full md:w-55 h-40 sm:h-70 flex-shrink-0 object-cover object-[center_50%] rounded-lg">
                         <div class="w-full h-full text-white flex flex-col gap-4 pt-4">
                             <div class="flex flex-row justify-between gap-4">
                                 <div>
-                                    <h3 class="font-redwing text-3xl">Magno Cerqueira</h3>
-                                    <p class="text-xl text-gray-400"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
-                                    <p class="font-redwing text-xl" data-i18n="magno-occupation">Sports Nutritionist | MSc in Food, Nutrition &amp; Health</p>
+                                    <h3 class="font-redwing text-xl md:text-2xl">Magno Cerqueira</h3>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-rio"></span></p>
+                                    <p class="font-redwing text-sm sm:text-md" data-i18n="magno-occupation"></p>
                                 </div>
-                                <div class="h-auto mt-2">
+                                <div class="mt-2">
                                     <button id="contact-toggle-magno" type="button" aria-expanded="false"
-                                        class="flex items-center h-auto justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
+                                        class="flex items-center justify-between bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md transition cursor-pointer">
                                         <span class="font-redwing text-sm uppercase tracking-wide" data-i18n="contact-toggle">Contact</span>
                                         <i id="contact-arrow-magno" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                                     </button>
                                     <div id="contact-panel-magno" class="hidden mt-2 space-y-2">
-                                        <a href="mailto:nutrimagnocerqueira@gmail.com"
-                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                            <i class="fa-solid fa-at"></i><span>Email</span>
+                                        <a href="https://api.whatsapp.com/message/YD5DFEF2J6WUE1?autoload=1&app_absent=0&utm_source=ig" target="_blank"
+                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
                                         </a>
                                         <a href="https://www.instagram.com/nutrimagnocerqueira/" target="_blank" rel="noopener noreferrer"
-                                            class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
+                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
                                             <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
                                         </a>
                                     </div>
@@ -335,32 +416,33 @@
                                 <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                             </button>
                             <div class="trainer-details-panel hidden">
-                                <p class="font-redwing text-md" data-i18n="magno-description-one">Magno is a certified nutritionist with a Master's degree in Food, Nutrition, and Health, specialized in the physiological foundations of personalized training, sports nutrition, and advanced medicine.</p>
-                                <p class="font-redwing text-md" data-i18n="magno-description-two">His approach integrates clinical knowledge with high-performance sport demands â€” ensuring every athlete receives a data-driven, individualized strategy.</p>
-                                <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
-                                    <li data-i18n="magno-bullet-one">Personalized Consultations</li>
-                                    <li data-i18n="magno-bullet-two">Physical &amp; Dietary Assessment</li>
-                                    <li data-i18n="magno-bullet-three">Customized Meal Plan Development</li>
-                                    <li data-i18n="magno-bullet-four">Performance-Oriented Nutritional Strategy</li>
-                                    <li data-i18n="magno-bullet-five">Functional Nutrition Approach</li>
-                                    <li data-i18n="magno-bullet-six">Specialist in Athletic Performance Development</li>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="magno-occupation">"Strength is not only physical â€” it is mental."</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="magno-description-one">Magno supports individuals navigating anxiety, stress, emotional challenges, and personal transitions. His mission is to help you rebuild emotional stability, strengthen self-esteem, and regain control over your thoughts and decisions.</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="magno-description-two">Magno supports individuals navigating anxiety, stress, emotional challenges, and personal transitions. His mission is to help you rebuild emotional stability, strengthen self-esteem, and regain control over your thoughts and decisions.</p>
+                                
+                                <ul class="flex flex-col gap-2 text-xs mx-6 pt-6 font-redwing list-disc">
+                                    <li data-i18n="magno-bullet-one"></li>
+                                    <li data-i18n="magno-bullet-two"></li>
+                                    <li data-i18n="magno-bullet-three"></li>
+                                    <li data-i18n="magno-bullet-four"></li>
+                                    <li data-i18n="magno-bullet-five"></li>
+                                    <li data-i18n="magno-bullet-six"></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-
                     <!-- Partner Card: Jordi -->
                     <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-                        transition-all duration-300
-                        hover:scale-[1.02] hover:shadow-2xl hover:shadow-green-500/20">
+                        transition-all duration-300 hover:shadow-lg transition-shadow duration-300 shadow-blue-500
+                        hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
                         <img src="../images/Trainers-TeamTurco/jordi-new-pic2.jpeg"
-                            class="w-full md:w-55 h-70 flex-shrink-0 object-cover object-[center_50%] rounded-lg">
+                            class="w-full md:w-55 h-40 sm:h-70 flex-shrink-0 object-cover object-[center_50%] rounded-lg">
                         <div class="w-full h-full text-white flex flex-col gap-4 pt-4">
                             <div class="flex flex-row justify-between gap-4">
                                 <div>
-                                    <h3 class="font-redwing text-2xl md:text-3xl">Jordi FornÃ³s</h3>
-                                    <p class="text-gray-400 text-lg"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-barcelona">Barcelona, Spain</span></p>
-                                    <p class="font-redwing text-xl" data-i18n="jordi-occupation">Psychologist | Mental Performance Specialist</p>
+                                    <h3 class="font-redwing text-xl md:text-2xl">Jordi Fornos</h3>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-barcelona">Barcelona, Spain</span></p>
+                                    <p class="font-redwing text-sm sm:text-md" data-i18n="jordi-occupation">Psychologist | Mental Performance Specialist</p>
                                 </div>
                                 <div class="mt-2">
                                     <button id="contact-toggle-jordi" type="button" aria-expanded="false"
@@ -370,11 +452,11 @@
                                     </button>
                                     <div id="contact-panel-jordi" class="hidden mt-2 space-y-2">
                                         <a href="mailto:jordi@example.com"
-                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                            <i class="fa-solid fa-at"></i><span>Email</span>
+                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
+                                            <i class="fa-solid fa-envelope fa-at"></i><span>Email</span>
                                         </a>
                                         <a href="https://instagram.com/teamturco" target="_blank" rel="noopener noreferrer"
-                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
+                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
                                             <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
                                         </a>
                                     </div>
@@ -386,9 +468,9 @@
                                 <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                             </button>
                             <div class="trainer-details-panel hidden">
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="jordi-quote">"Strength is not only physical â€” it is mental."</p>
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="jordi-description">Jordi supports individuals navigating anxiety, stress, emotional challenges, and personal transitions. His mission is to help you rebuild emotional stability, strengthen self-esteem, and regain control over your thoughts and decisions.</p>
-                                <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="jordi-quote">"Strength is not only physical â€” it is mental."</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="jordi-description">Jordi supports individuals navigating anxiety, stress, emotional challenges, and personal transitions. His mission is to help you rebuild emotional stability, strengthen self-esteem, and regain control over your thoughts and decisions.</p>
+                                <ul class="flex flex-col gap-2 text-xs mx-6 pt-6 font-redwing list-disc">
                                     <li data-i18n="jordi-bullet-one">Anxiety &amp; Stress Management</li>
                                     <li data-i18n="jordi-bullet-two">Emotional Dependency &amp; Relationship Challenges</li>
                                     <li data-i18n="jordi-bullet-three">Self-Esteem &amp; Insecurity</li>
@@ -401,16 +483,15 @@
 
                     <!-- Partner Card: Charles -->
                     <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-                        transition-all duration-300
-                        hover:scale-[1.02] hover:shadow-2xl hover:shadow-green-500/20">
+                        transition-all duration-300 hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
                         <img src="../images/Trainers-TeamTurco/charles-dos-anjos.jpg"
-                            class="w-full md:w-55 h-70 object-cover object-[center_20%] rounded-lg">
+                            class="w-full md:w-55 h-40 sm:h-70 object-cover object-[center_20%] rounded-lg">
                         <div class="w-full h-full text-white flex flex-col gap-4 pt-4">
                             <div class="flex flex-row justify-between gap-4">
                                 <div>
-                                    <h3 class="font-redwing text-2xl md:text-3xl">Charles dos Anjos</h3>
-                                    <p class="text-gray-400 text-lg"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
-                                    <p class="font-redwing text-xl" data-i18n="charles-occupation">Sports Physiotherapist | Specialist</p>
+                                    <h3 class="font-redwing text-lg sm:text-2xl md:text-3xl">Charles dos Anjos</h3>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-sm fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
+                                    <p class="font-redwing text-sm" data-i18n="charles-occupation">Sports Physiotherapist | Specialist</p>
                                 </div>
                                 <div class="mt-2">
                                     <button id="contact-toggle-charles" type="button" aria-expanded="false"
@@ -421,10 +502,10 @@
                                     <div id="contact-panel-charles" class="hidden mt-2 space-y-2">
                                         <a href="mailto:charles@example.com"
                                             class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
-                                            <i class="fa-solid fa-at"></i><span>Email</span>
+                                            <i class="fa-solid fa-envelope fa-at text-xs"></i><span>Email</span>
                                         </a>
-                                        <a href="https://instagram.com/teamturco" target="_blank" rel="noopener noreferrer"
-                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-sm">
+                                        <a href="https://www.instagram.com/charlesdosanjoss/" target="_blank" rel="noopener noreferrer"
+                                            class="block bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-md text-xs">
                                             <img src="../images/sports-icons/insta-icon.png" alt="Instagram" class="w-4 h-4 object-contain"><span>Instagram</span>
                                         </a>
                                     </div>
@@ -436,14 +517,14 @@
                                 <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                             </button>
                             <div class="trainer-details-panel hidden">
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="charles-quote">"High performance is built through science and precision."</p>
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="charles-description">Charles specializes in Health &amp; Performance Management for athletes, integrating physiotherapy, exercise physiology, and performance science into structured systems designed for elite results.</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="charles-quote">"High performance is built through science and precision."</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="charles-description">Charles specializes in Health &amp; Performance Management for athletes, integrating physiotherapy, exercise physiology, and performance science into structured systems designed for elite results.</p>
                                 <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
-                                    <li data-i18n="charles-bullet-one">Elite Athlete Performance Support</li>
-                                    <li data-i18n="charles-bullet-two">Exercise Physiology &amp; Load Monitoring</li>
-                                    <li data-i18n="charles-bullet-three">Injury Prevention &amp; Rehabilitation</li>
-                                    <li data-i18n="charles-bullet-four">International Sports Consultancy</li>
-                                    <li data-i18n="charles-bullet-five">Exclusive Professional Athlete Management</li>
+                                    <li class="text-xs" data-i18n="charles-bullet-one">Elite Athlete Performance Support</li>
+                                    <li class="text-xs" data-i18n="charles-bullet-two">Exercise Physiology &amp; Load Monitoring</li>
+                                    <li class="text-xs" data-i18n="charles-bullet-three">Injury Prevention &amp; Rehabilitation</li>
+                                    <li class="text-xs" data-i18n="charles-bullet-four">International Sports Consultancy</li>
+                                    <li class="text-xs data-i18n="charles-bullet-five">Exclusive Professional Athlete Management</li>
                                 </ul>
                             </div>
                         </div>
@@ -451,16 +532,15 @@
 
                     <!-- Partner Card: Ramon -->
                     <div class="bg-zinc-900 p-6 rounded-xl cursor-pointer flex flex-col md:flex-row gap-6
-                        transition-all duration-300
-                        hover:scale-[1.02] hover:shadow-2xl hover:shadow-green-500/20">
+                        transition-all duration-300  hover:shadow-lg transition-shadow duration-300 shadow-blue-500">
                         <img src="../images/Trainers-TeamTurco/ramon-travassos.jpg"
-                            class="w-full md:w-55 h-70 object-cover object-[center_20%] rounded-lg">
+                            class="w-full md:w-55 h-40 sm:h-70 object-cover object-[center_20%] rounded-lg">
                         <div class="w-full h-full text-white flex flex-col gap-4 pt-4">
                             <div class="flex flex-row justify-between gap-4">
                                 <div>
-                                    <h3 class="font-redwing text-2xl md:text-3xl">Ramon Travassos</h3>
-                                    <p class="text-gray-400 text-lg"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
-                                    <p class="font-redwing text-xl" data-i18n="ramon-occupation">Sports Physiotherapist | Specialist</p>
+                                    <h3 class="font-redwing text-lg sm:text-2xl">Ramon Travassos</h3>
+                                    <p class="text-gray-400 text-sm"><i class="pt-1 fa-solid text-md fa-location-dot"></i> <span data-i18n="trainer-location-rio">Rio de Janeiro, Brazil</span></p>
+                                    <p class="font-redwing text-sm sm:text-sm" data-i18n="ramon-occupation">Sports Physiotherapist | Specialist</p>
                                 </div>
                                 <div class="mt-2">
                                     <button id="contact-toggle-ramon" type="button" aria-expanded="false"
@@ -486,9 +566,9 @@
                                 <i class="trainer-details-arrow fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                             </button>
                             <div class="trainer-details-panel hidden">
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="ramon-quote">"Peak performance begins with structured health."</p>
-                                <p class="font-redwing text-lg tracking-wide" data-i18n="ramon-description">His method integrates physiotherapy, training, recovery, and wellness into a strategic system designed to prevent injuries and optimize results.</p>
-                                <ul class="flex flex-col gap-2 text-md mx-6 pt-6 font-redwing list-disc">
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="ramon-quote">"Peak performance begins with structured health."</p>
+                                <p class="font-redwing text-sm tracking-wide" data-i18n="ramon-description">His method integrates physiotherapy, training, recovery, and wellness into a strategic system designed to prevent injuries and optimize results.</p>
+                                <ul class="flex flex-col gap-2 text-xs mx-6 pt-6 font-redwing list-disc">
                                     <li data-i18n="ramon-bullet-one">Sports Injury Prevention &amp; Rehabilitation</li>
                                     <li data-i18n="ramon-bullet-two">Athletic Performance Optimization</li>
                                     <li data-i18n="ramon-bullet-three">Recovery &amp; Load Management</li>
@@ -500,9 +580,26 @@
                     </div>
 
                 </div>
-                <div class="mt-4">
-                    <img src="../images/White_Team-Turco-logo.jpeg" class="w-16 opacity-70">
-                </div>
+            </div>
+        </section>
+
+        <!-- COLLABORATORS SECTION -->
+        <section id="collaborators-section" class="relative py-20 md:py-32 px-6 md:px-14 overflow-hidden">
+            <!-- Background -->
+            <div class="absolute inset-0
+                bg-[url('../images/team-turco-bigger-logo.png')]
+                bg-cover bg-center bg-no-repeat
+                opacity-80 transition duration-500">
+            </div>
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0
+                bg-gradient-to-br from-black via-black/90 to-blue-600/60">
+            </div>
+            <!-- Content -->
+            <div class="relative z-10 flex flex-col items-center gap-6 text-center">
+                <h2 class="font-[Orbitron] text-2xl sm:text-4xl text-white" data-i18n="collaborators-title"></h2>
+                <p class="font-redwing text-sm text-blue-400/80" data-i18n="collaborators-Subtitle"></p>
+                <span class="font-redwing text-xs uppercase tracking-widest text-blue-300 border border-dashed border-blue-500/50 rounded-full px-6 py-2" data-i18n="collaborators-coming-soon"></span>
             </div>
         </section>
 
@@ -565,6 +662,10 @@
     <script type="module" src="../js/i18n.js"></script>
     <script type="module" src="../js/coaches.js"></script>
     <script type="module" src="../js/header.js"></script>
+    <script type="module" src="../animations/index/heroAnimation.js"></script>
+    <script type="module" src="../animations/coaches/heroAnimation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     </body>
 </html>
 
