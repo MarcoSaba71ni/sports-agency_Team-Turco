@@ -1,4 +1,4 @@
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 gsap.set("#scroll-indicator", { opacity: 0 });
 
@@ -106,41 +106,3 @@ tlScroll.to("#hero-logo", {
     transformOrigin: "center center",
 }, "<");
 
-// Stats section counters (scroll-triggered)
-const counters = [
-    { id: "#stat-athletes", end: 47 },
-    { id: "#stat-countries", end: 5 },
-    { id: "#stat-medals", end: 83 },
-];
-
-counters.forEach(counter => {
-    const obj = { val: 0 };
-    gsap.to(obj, {
-        val: counter.end,
-        duration: 2,
-        ease: "power1.out",
-        scrollTrigger: {
-            trigger: "#stats-section",
-            start: "top 80%",
-            toggleActions: "play none none none",
-        },
-        onUpdate() {
-            document.querySelector(counter.id).textContent = Math.round(obj.val);
-        },
-    });
-});
-
-// Athlete image clipPath reveal
-gsap.utils.toArray(".athlete-reveal").forEach((img, i) => {
-    gsap.from(img, {
-        clipPath: "inset(0 100% 0 0)",
-        duration: 1.2,
-        ease: "power2.inOut",
-        delay: i * 0.15,
-        scrollTrigger: {
-            trigger: img,
-            start: "top 85%",
-            toggleActions: "play none none none",
-        },
-    });
-});
